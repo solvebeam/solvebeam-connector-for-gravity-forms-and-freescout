@@ -2,6 +2,13 @@
 
 Send Gravity Forms entries to FreeScout as conversations, with links back and forth between the entry and the conversation.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![The entry links to the FreeScout conversation, and can be sent again](.wordpress-org/screenshot-1.png) | ![Choose the mailbox, type, status, assignee and tags per feed](.wordpress-org/screenshot-2.png) |
+| ![Map form fields to the FreeScout customer and write the message](.wordpress-org/screenshot-3.png) | ![Show the FreeScout conversation in the entry list](.wordpress-org/screenshot-4.png) |
+
 ## How it works
 
 1. A form is submitted and a FreeScout feed of the form matches.
@@ -51,6 +58,29 @@ The `.wp-env.json` maps the plugin twice into the WordPress environment:
 | `wp-content/plugins/solvebeam-freescout-add-on-for-gravity-forms` | `./build/solvebeam-freescout-add-on-for-gravity-forms/` | Built distribution version |
 
 This lets you test both the raw source and the production build side-by-side.
+
+### Screenshots
+
+The wordpress.org screenshots in [`.wordpress-org/`](.wordpress-org/) are generated with [Playwright](https://playwright.dev/), see [`scripts/screenshots/`](scripts/screenshots/). They use the build and Gravity Forms from the private `pronamic/gravityforms` repository.
+
+```sh
+composer build
+npx playwright install chromium
+npx wp-env start
+npm run screenshots
+```
+
+The numbers of the screenshots match the `== Screenshots ==` section in [`readme.txt`](readme.txt), the captions in that section are the titles in the frames.
+
+The screenshots temporarily change the `wp-env` site and restore everything afterwards:
+
+- [`seed.php`](scripts/screenshots/seed.php) adds a support form with a FreeScout feed and fictitious entries, and sets the site name and the plugin settings.
+- [`freescout-api.php`](scripts/screenshots/freescout-api.php) answers the requests to `https://freescout.example.com/api/` with fictitious mailboxes, users and conversation IDs. `seed.php` loads it as must-use plugin, so no real FreeScout or API key is needed.
+- The other plugins are deactivated, the screenshots are in English.
+
+The raw screenshots are saved in `build/screenshots/`, then framed on a canvas with the plugin icon and the caption into `.wordpress-org/` and optimized. To adjust only the frame, run `npm run screenshots:frame`; no WordPress needed. If `wp-env` runs on another port than 8888, set `WP_BASE_URL`, for example `WP_BASE_URL=http://localhost:8898 npm run screenshots`.
+
+If a run is interrupted, `npm run screenshots:clean` removes the demo data and restores the options. To look at the demo data in the admin, run `npm run screenshots:seed`.
 
 ### Build
 
@@ -177,6 +207,9 @@ solvebeam-freescout-add-on-for-gravity-forms/
 │   └── meta-box-entry-detail.php
 ├── images/
 │   └── menu-icon.svg
+├── scripts/
+│   └── screenshots/            # Playwright screenshots for wordpress.org
+├── .wordpress-org/             # wordpress.org icon and screenshots
 ├── languages/
 └── vendor/
 ```

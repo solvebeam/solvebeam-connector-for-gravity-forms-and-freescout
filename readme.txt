@@ -31,6 +31,14 @@ The FreeScout API requires the [API & Webhooks module](https://freescout.net/mod
 3. In WordPress, go to Forms » Settings » FreeScout and enter the FreeScout URL and API key. Save, then choose the user that adds the internal notes.
 4. Go to the settings of a form, open FreeScout and add a feed.
 
+== Screenshots ==
+
+1. The entry links to the FreeScout conversation, and can be sent again.
+2. Choose the mailbox, type, status, assignee and tags per feed.
+3. Map form fields to the FreeScout customer and write the message.
+4. Show the FreeScout conversation in the entry list.
+5. Connect to FreeScout with the URL and an API key.
+
 == Changelog ==
 
 = 1.0.0 =

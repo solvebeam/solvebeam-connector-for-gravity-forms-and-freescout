@@ -21,6 +21,12 @@ phpstan.neon.dist
 
 /build/
 
+/artifacts/
+
+# WordPress.org assets and screenshot scripts
+/.wordpress-org/
+/scripts/
+
 /node_modules/
 
 /packages/

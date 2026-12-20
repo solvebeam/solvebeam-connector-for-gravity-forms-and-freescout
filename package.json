@@ -15,13 +15,19 @@
 	"bugs": {
 		"url": "https://github.com/solvebeam/solvebeam-freescout-add-on-for-gravity-forms/issues"
 	},
-	"dependencies": {},
 	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"@wordpress/e2e-test-utils-playwright": "^3.5.1",
 		"@wordpress/env": "^12.1.0",
-		"@wordpress/scripts": "^37.1.0"
+		"@wordpress/scripts": "^37.1.0",
+		"sharp": "^0.35.6"
 	},
 	"prettier": "@wordpress/prettier-config",
 	"scripts": {
-		"lint:pkg-json": "wp-scripts lint-pkg-json"
+		"lint:pkg-json": "wp-scripts lint-pkg-json",
+		"screenshots": "wp-scripts test-playwright --config scripts/screenshots/playwright.config.js && npm run screenshots:frame",
+		"screenshots:clean": "wp-env run cli wp eval-file wp-content/plugins/solvebeam-freescout-add-on-for-gravity-forms-dev/scripts/screenshots/seed.php clean",
+		"screenshots:frame": "node scripts/screenshots/frame.js && node scripts/screenshots/optimize.js screenshot",
+		"screenshots:seed": "wp-env run cli wp eval-file wp-content/plugins/solvebeam-freescout-add-on-for-gravity-forms-dev/scripts/screenshots/seed.php seed"
 	}
 }

@@ -1,0 +1,14 @@
+parameters:
+    level: 8
+    paths:
+        - admin/
+        - psr-4/
+        - solvebeam-freescout-add-on-for-gravity-forms.php
+    scanDirectories:
+        - packages/pronamic/gravityforms
+    ignoreErrors:
+        # The Gravity Forms docblock types `$sub_type` as `null`, it accepts strings like `success` and `error`.
+        -
+            message: '#^Parameter \#3 \$sub_type of method GFAddOn::add_note\(\) expects null, string given\.$#'
+            identifier: argument.type
+            path: psr-4/AddOn.php

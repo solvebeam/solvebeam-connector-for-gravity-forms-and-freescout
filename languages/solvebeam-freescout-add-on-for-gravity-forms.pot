@@ -1,0 +1,226 @@
+# Copyright (C) 2026 SolveBeam
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-20T15:29:13+00:00\n"
+"Project-Id-Version: SolveBeam FreeScout Add-On for Gravity Forms 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/solvebeam-freescout-add-on-for-gravity-forms\n"
+"X-Domain: solvebeam-freescout-add-on-for-gravity-forms\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: solvebeam-freescout-add-on-for-gravity-forms.php:11
+msgid "SolveBeam FreeScout Add-On for Gravity Forms"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: solvebeam-freescout-add-on-for-gravity-forms.php:12
+#: solvebeam-freescout-add-on-for-gravity-forms.php:19
+msgid "https://www.solvebeam.com/"
+msgstr ""
+
+#. Description of the plugin
+#: solvebeam-freescout-add-on-for-gravity-forms.php:13
+msgid "Send Gravity Forms entries to FreeScout as conversations, with links back and forth between the entry and the conversation."
+msgstr ""
+
+#. Author of the plugin
+#: solvebeam-freescout-add-on-for-gravity-forms.php:18
+msgid "SolveBeam"
+msgstr ""
+
+#: admin/meta-box-entry-detail.php:26
+msgid "Conversation:"
+msgstr ""
+
+#: admin/meta-box-entry-detail.php:32
+msgid "This entry has not been sent to FreeScout."
+msgstr ""
+
+#: admin/meta-box-entry-detail.php:40
+msgid "Send this entry to FreeScout again, this creates a new conversation:"
+msgstr ""
+
+#: admin/meta-box-entry-detail.php:63
+msgid "Send to FreeScout"
+msgstr ""
+
+#: psr-4/AddOn.php:101
+msgid "Send to FreeScout only when payment is received."
+msgstr ""
+
+#: psr-4/AddOn.php:212
+#: psr-4/AddOn.php:253
+#: psr-4/AddOn.php:665
+msgid "FreeScout"
+msgstr ""
+
+#: psr-4/AddOn.php:213
+msgid "The FreeScout API requires the API & Webhooks module. Create an API key in FreeScout under Manage » API & Webhooks."
+msgstr ""
+
+#: psr-4/AddOn.php:217
+msgid "FreeScout URL"
+msgstr ""
+
+#: psr-4/AddOn.php:226
+msgid "API key"
+msgstr ""
+
+#: psr-4/AddOn.php:234
+msgid "Note user"
+msgstr ""
+
+#: psr-4/AddOn.php:236
+msgid "The FreeScout user that adds the internal note with a link to the Gravity Forms entry. Save the URL and API key first to load the users."
+msgstr ""
+
+#: psr-4/AddOn.php:237
+msgid "— No internal note —"
+msgstr ""
+
+#: psr-4/AddOn.php:257
+msgid "Feed name"
+msgstr ""
+
+#: psr-4/AddOn.php:264
+msgid "Mailbox"
+msgstr ""
+
+#: psr-4/AddOn.php:270
+msgid "— Select mailbox —"
+msgstr ""
+
+#: psr-4/AddOn.php:275
+msgid "Type"
+msgstr ""
+
+#: psr-4/AddOn.php:280
+#: psr-4/AddOn.php:354
+msgid "Email"
+msgstr ""
+
+#: psr-4/AddOn.php:284
+#: psr-4/AddOn.php:368
+msgid "Phone"
+msgstr ""
+
+#: psr-4/AddOn.php:288
+msgid "Chat"
+msgstr ""
+
+#: psr-4/AddOn.php:295
+msgid "Status"
+msgstr ""
+
+#: psr-4/AddOn.php:300
+msgid "Active"
+msgstr ""
+
+#: psr-4/AddOn.php:304
+msgid "Pending"
+msgstr ""
+
+#: psr-4/AddOn.php:308
+msgid "Closed"
+msgstr ""
+
+#: psr-4/AddOn.php:315
+msgid "Assign to"
+msgstr ""
+
+#: psr-4/AddOn.php:317
+msgid "— Unassigned —"
+msgstr ""
+
+#: psr-4/AddOn.php:321
+msgid "Tags"
+msgstr ""
+
+#: psr-4/AddOn.php:324
+msgid "Comma-separated list of tags."
+msgstr ""
+
+#: psr-4/AddOn.php:328
+msgid "Notifications"
+msgstr ""
+
+#: psr-4/AddOn.php:333
+msgid "Create the conversation as imported, FreeScout then sends no emails or notifications (no auto reply)."
+msgstr ""
+
+#: psr-4/AddOn.php:339
+msgid "Condition"
+msgstr ""
+
+#: psr-4/AddOn.php:345
+msgid "Customer"
+msgstr ""
+
+#: psr-4/AddOn.php:349
+msgid "Fields"
+msgstr ""
+
+#: psr-4/AddOn.php:360
+msgid "First name"
+msgstr ""
+
+#: psr-4/AddOn.php:364
+msgid "Last name"
+msgstr ""
+
+#: psr-4/AddOn.php:375
+#: psr-4/AddOn.php:387
+msgid "Message"
+msgstr ""
+
+#: psr-4/AddOn.php:379
+msgid "Subject"
+msgstr ""
+
+#: psr-4/AddOn.php:405
+msgid "Name"
+msgstr ""
+
+#: psr-4/AddOn.php:439
+msgid "FreeScout conversation"
+msgstr ""
+
+#: psr-4/AddOn.php:488
+msgid "The entry has no customer email address."
+msgstr ""
+
+#: psr-4/AddOn.php:547
+msgid "Entry not sent to FreeScout: the FreeScout URL and API key are not configured."
+msgstr ""
+
+#. translators: %s: Error message.
+#: psr-4/AddOn.php:561
+#, php-format
+msgid "Could not create FreeScout conversation: %s"
+msgstr ""
+
+#. translators: 1: Conversation ID, 2: Conversation URL.
+#: psr-4/AddOn.php:579
+#, php-format
+msgid "FreeScout conversation #%1$d created: %2$s"
+msgstr ""
+
+#. translators: 1: Entry URL, 2: Form title, 3: Entry ID, 4: Site name.
+#: psr-4/AddOn.php:620
+#, php-format
+msgid "Gravity Forms entry: <a href=\"%1$s\">%2$s #%3$d</a> on %4$s"
+msgstr ""
+
+#. translators: %s: Error message.
+#: psr-4/AddOn.php:641
+#, php-format
+msgid "Could not add internal note to the FreeScout conversation: %s"
+msgstr ""

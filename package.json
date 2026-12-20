@@ -1,0 +1,27 @@
+{
+	"name": "@solvebeam/solvebeam-freescout-add-on-for-gravity-forms",
+	"version": "1.0.0",
+	"description": "Send Gravity Forms entries to FreeScout as conversations, with links back and forth between the entry and the conversation.",
+	"author": "SolveBeam",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"solvebeam"
+	],
+	"homepage": "https://github.com/solvebeam/solvebeam-freescout-add-on-for-gravity-forms#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/solvebeam/solvebeam-freescout-add-on-for-gravity-forms.git"
+	},
+	"bugs": {
+		"url": "https://github.com/solvebeam/solvebeam-freescout-add-on-for-gravity-forms/issues"
+	},
+	"dependencies": {},
+	"devDependencies": {
+		"@wordpress/env": "^12.1.0",
+		"@wordpress/scripts": "^37.1.0"
+	},
+	"prettier": "@wordpress/prettier-config",
+	"scripts": {
+		"lint:pkg-json": "wp-scripts lint-pkg-json"
+	}
+}

@@ -64,18 +64,38 @@
 	},
 	"scripts": {
 		"build": [
+			"@build:prepare",
+			"@build:archive:wordpress-org",
+			"@build:archive:standalone"
+		],
+		"build:prepare": [
 			"rm -rf ./build/stage-1",
 			"rsync --recursive --verbose --exclude-from=.distignore --exclude=/vendor/ ./ ./build/stage-1/",
-			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/",
-			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/solvebeam-freescout-add-on-for-gravity-forms/",
-			"vendor/bin/wp i18n make-pot ./build/solvebeam-freescout-add-on-for-gravity-forms/ --slug=solvebeam-freescout-add-on-for-gravity-forms",
-			"vendor/bin/wp i18n make-mo ./build/solvebeam-freescout-add-on-for-gravity-forms/languages/",
+			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/"
+		],
+		"build:archive:wordpress-org": [
+			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore --exclude=/languages/ ./build/stage-1/ ./build/solvebeam-freescout-add-on-for-gravity-forms/",
+			"perl -ni -e 'print unless /^ \\* (Requires Plugins|Domain Path):/' ./build/solvebeam-freescout-add-on-for-gravity-forms/solvebeam-freescout-add-on-for-gravity-forms.php",
 			"vendor/bin/wp dist-archive ./build/solvebeam-freescout-add-on-for-gravity-forms/ --plugin-dirname=solvebeam-freescout-add-on-for-gravity-forms --force"
+		],
+		"build:archive:standalone": [
+			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/solvebeam-freescout-add-on-for-gravity-forms-standalone/",
+			"vendor/bin/wp i18n make-pot ./build/solvebeam-freescout-add-on-for-gravity-forms-standalone/ --slug=solvebeam-freescout-add-on-for-gravity-forms",
+			"vendor/bin/wp i18n make-mo ./build/solvebeam-freescout-add-on-for-gravity-forms-standalone/languages/",
+			"vendor/bin/wp dist-archive ./build/solvebeam-freescout-add-on-for-gravity-forms-standalone/ --plugin-dirname=solvebeam-freescout-add-on-for-gravity-forms --filename-format={name}-standalone.{version} --force"
+		],
+		"build:wordpress-org": [
+			"@build:prepare",
+			"@build:archive:wordpress-org"
+		],
+		"build:standalone": [
+			"@build:prepare",
+			"@build:archive:standalone"
 		],
 		"dist-archive": "wp dist-archive . --plugin-dirname=solvebeam-freescout-add-on-for-gravity-forms",
 		"make-pot": [
-			"@build",
-			"rsync --recursive --delete --verbose ./build/solvebeam-freescout-add-on-for-gravity-forms/languages/ ./languages/",
+			"@build:standalone",
+			"rsync --recursive --delete --verbose ./build/solvebeam-freescout-add-on-for-gravity-forms-standalone/languages/ ./languages/",
 			"vendor/bin/wp i18n update-po ./languages/solvebeam-freescout-add-on-for-gravity-forms.pot"
 		],
 		"phpcs": "vendor/bin/phpcs",

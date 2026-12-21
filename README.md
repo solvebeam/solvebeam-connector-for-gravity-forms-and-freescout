@@ -55,7 +55,7 @@ The `.wp-env.json` maps the plugin twice into the WordPress environment:
 | Mount path | Source | Purpose |
 |---|---|---|
 | `wp-content/plugins/solvebeam-freescout-add-on-for-gravity-forms-dev` | `./` | Live development (including dev files) |
-| `wp-content/plugins/solvebeam-freescout-add-on-for-gravity-forms` | `./build/solvebeam-freescout-add-on-for-gravity-forms/` | Built distribution version |
+| `wp-content/plugins/solvebeam-freescout-add-on-for-gravity-forms` | `./build/solvebeam-freescout-add-on-for-gravity-forms/` | Built WordPress.org version |
 
 This lets you test both the raw source and the production build side-by-side.
 
@@ -88,12 +88,17 @@ If a run is interrupted, `npm run screenshots:clean` removes the demo data and r
 composer run build
 ```
 
+This builds two variants, `composer run build:wordpress-org` and `composer run build:standalone` build only one of them:
+
+| Variant | ZIP | Difference |
+|---|---|---|
+| WordPress.org | `build/solvebeam-freescout-add-on-for-gravity-forms.{version}.zip` | Without the `Requires Plugins` and `Domain Path` headers and the `languages/` folder: Gravity Forms is not available on WordPress.org, and translations come from translate.wordpress.org. |
+| Standalone | `build/solvebeam-freescout-add-on-for-gravity-forms-standalone.{version}.zip` | With these headers and the bundled translations. |
+
 The build uses a **two-step rsync** process:
 
 1. Copies the source (respecting `.distignore`) to `build/stage-1/`, then runs `composer install --no-dev` there to get production-only dependencies.
-2. Copies `build/stage-1/` (again respecting `.distignore`) to `build/solvebeam-freescout-add-on-for-gravity-forms/` to strip any remaining dev artifacts, then generates the `.pot` / `.mo` translation files and creates the ZIP via `wp dist-archive`.
-
-The distributable ZIP is `build/solvebeam-freescout-add-on-for-gravity-forms.{version}.zip`.
+2. Copies `build/stage-1/` (again respecting `.distignore`) to `build/solvebeam-freescout-add-on-for-gravity-forms/` and `build/solvebeam-freescout-add-on-for-gravity-forms-standalone/` to strip any remaining dev artifacts, then adjusts the headers (WordPress.org) or generates the `.pot` / `.mo` translation files (standalone) and creates the ZIPs via `wp dist-archive`.
 
 ### Translations
 

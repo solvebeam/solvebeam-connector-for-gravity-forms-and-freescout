@@ -22,7 +22,7 @@ This Gravity Forms add-on creates a FreeScout conversation for each form entry, 
 * Send an entry to FreeScout again from the entry detail page.
 * Supports conditional logic and delayed payment processing.
 
-The FreeScout API requires the [API & Webhooks module](https://freescout.net/module/api-webhooks/).
+The FreeScout API requires the [API & Webhooks module](https://freescout.net/module/api-webhooks/), a paid module for FreeScout that is sold separately.
 
 == Gravity Forms ==
 

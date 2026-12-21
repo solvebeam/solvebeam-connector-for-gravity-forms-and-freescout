@@ -2,7 +2,7 @@
 Contributors: solvebeam, remcotolsma
 Tags: gravity forms, freescout, helpdesk, support, tickets
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -23,6 +23,27 @@ This Gravity Forms add-on creates a FreeScout conversation for each form entry, 
 * Supports conditional logic and delayed payment processing.
 
 The FreeScout API requires the [API & Webhooks module](https://freescout.net/module/api-webhooks/).
+
+== External services ==
+
+This plugin connects to the API of a [FreeScout](https://freescout.net/) installation, to create helpdesk conversations from Gravity Forms entries. FreeScout is open source, self-hosted help desk software. There is no central FreeScout service: the plugin only connects to the FreeScout URL that you enter under Forms » Settings » FreeScout. Without a URL and API key, it does not connect to any external service.
+
+What is sent, and when:
+
+* **When a form is submitted and a FreeScout feed applies, or when you send an entry again:** the customer fields you mapped (email, and optionally first name, last name and phone), the subject, the message and the tags, plus the feed settings such as mailbox, status and assignee. By default the message contains all submitted form fields. You choose what is sent in the feed settings.
+* **After the conversation is created, if you chose a user for internal notes:** a note with a link to the entry, the form title, the entry ID and the site name.
+* **When you open the FreeScout settings or feeds in the WordPress admin:** requests for the lists of mailboxes and users. No entry data is sent.
+
+Every request contains your FreeScout API key, and WordPress adds its version and the URL of your site.
+
+The data is stored in the FreeScout installation you connect to. The terms and privacy policy of the organization that runs that installation apply. If that is another organization, ask them for these documents. If you run it yourself, your own privacy policy applies; consider mentioning there that form entries are sent to your help desk.
+
+About the FreeScout software and website:
+
+* [FreeScout API documentation](https://api-docs.freescout.net/)
+* [FreeScout license (AGPL-3.0)](https://github.com/freescout-help-desk/freescout/blob/dist/LICENSE)
+* [FreeScout.net terms of service](https://freescout.net/legal/terms/)
+* [FreeScout.net privacy policy](https://freescout.net/legal/privacy/)
 
 == Installation ==
 

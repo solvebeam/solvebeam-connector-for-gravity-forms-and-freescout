@@ -41,13 +41,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 </p>
 
 <ul>
-	<?php foreach ( $feeds as $feed ) : ?>
+	<?php foreach ( $feeds as $solvebeam_gravityformsfreescout_feed ) : ?>
 
 		<li>
 			<label>
-				<input type="checkbox" name="solvebeam_freescout_feed_ids[]" value="<?php echo esc_attr( (string) $feed['id'] ); ?>" />
+				<input type="checkbox" name="solvebeam_freescout_feed_ids[]" value="<?php echo esc_attr( (string) $solvebeam_gravityformsfreescout_feed['id'] ); ?>" />
 
-				<?php echo esc_html( (string) ( $feed['meta']['feed_name'] ?? $feed['id'] ) ); ?>
+				<?php echo esc_html( (string) ( $solvebeam_gravityformsfreescout_feed['meta']['feed_name'] ?? $solvebeam_gravityformsfreescout_feed['id'] ) ); ?>
 			</label>
 		</li>
 

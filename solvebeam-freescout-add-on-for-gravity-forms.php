@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       SolveBeam FreeScout Add-On for Gravity Forms
- * Plugin URI:        https://www.solvebeam.com/
+ * Plugin URI:        https://www.solvebeam.com/wordpress/plugins/solvebeam-freescout-add-on-for-gravity-forms/
  * Description:       Send Gravity Forms entries to FreeScout as conversations, with links back and forth between the entry and the conversation.
  * Version:           1.0.0
  * Requires at least: 6.8

@@ -249,7 +249,7 @@ function seed(): void {
 	update_state( [ 'feed_id' => $feed_id ] );
 
 	// Columns of the entry list, with the FreeScout conversation.
-	\GFFormsModel::update_grid_column_meta( $form_id, [ '1.3', '1.6', '2', '4', 'freescout_conversation_id' ] );
+	\GFFormsModel::update_grid_column_meta( $form_id, [ '1.3', '1.6', '2', '4', 'solvebeam_freescout_conversation_id' ] );
 
 	$entries = [
 		[ 'Emma', 'de Vries', 'emma@example.org', '+31 6 12345678', 'Question', 'Can I change the email address of my account? I moved to a new company and would like to receive the invoices at my new address.' ],
@@ -295,7 +295,7 @@ function seed(): void {
 
 		$entry_ids[] = $entry_id;
 
-		WP_CLI::line( \sprintf( '[%d/%d] Entry %d (%s %s): FreeScout conversation %s', $index + 1, \count( $entries ), $entry_id, $values[0], $values[1], (string) \gform_get_meta( $entry_id, 'freescout_conversation_id' ) ) );
+		WP_CLI::line( \sprintf( '[%d/%d] Entry %d (%s %s): FreeScout conversation %s', $index + 1, \count( $entries ), $entry_id, $values[0], $values[1], (string) \gform_get_meta( $entry_id, 'solvebeam_freescout_conversation_id' ) ) );
 	}
 
 	update_state(

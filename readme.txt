@@ -30,7 +30,7 @@ This plugin is an add-on for [Gravity Forms](https://www.gravityforms.com/) and 
 
 Gravity Forms is not available on WordPress.org and is not included with this plugin. You need to [buy a license](https://www.gravityforms.com/pricing/) and install it separately, version 2.5 or higher.
 
-This plugin is developed by SolveBeam and is not an official Gravity Forms add-on.
+This plugin is developed by SolveBeam and is not affiliated with or endorsed by Gravity Forms or FreeScout.
 
 == External services ==
 

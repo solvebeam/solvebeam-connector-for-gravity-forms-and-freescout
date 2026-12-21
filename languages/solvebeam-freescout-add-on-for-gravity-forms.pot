@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T15:29:13+00:00\n"
+"POT-Creation-Date: 2026-12-21T14:56:06+00:00\n"
 "Project-Id-Version: SolveBeam FreeScout Add-On for Gravity Forms 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/solvebeam-freescout-add-on-for-gravity-forms\n"
 "X-Domain: solvebeam-freescout-add-on-for-gravity-forms\n"
@@ -20,10 +20,8 @@ msgid "SolveBeam FreeScout Add-On for Gravity Forms"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: solvebeam-freescout-add-on-for-gravity-forms.php:12
-#: solvebeam-freescout-add-on-for-gravity-forms.php:19
-msgid "https://www.solvebeam.com/"
+msgid "https://www.solvebeam.com/wordpress/plugins/solvebeam-freescout-add-on-for-gravity-forms/"
 msgstr ""
 
 #. Description of the plugin
@@ -34,6 +32,11 @@ msgstr ""
 #. Author of the plugin
 #: solvebeam-freescout-add-on-for-gravity-forms.php:18
 msgid "SolveBeam"
+msgstr ""
+
+#. Author URI of the plugin
+#: solvebeam-freescout-add-on-for-gravity-forms.php:19
+msgid "https://www.solvebeam.com/"
 msgstr ""
 
 #: admin/meta-box-entry-detail.php:26

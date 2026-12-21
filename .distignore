@@ -29,4 +29,7 @@ phpstan.neon.dist
 
 /node_modules/
 
+/composer.lock
+/package-lock.json
+
 /packages/

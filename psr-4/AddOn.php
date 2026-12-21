@@ -435,7 +435,7 @@ final class AddOn extends \GFFeedAddOn {
 	 * @return array<string, mixed>
 	 */
 	public function get_entry_meta( $entry_meta, $form_id ) {
-		$entry_meta['freescout_conversation_id'] = [
+		$entry_meta['solvebeam_freescout_conversation_id'] = [
 			'label'             => \__( 'FreeScout conversation', 'solvebeam-freescout-add-on-for-gravity-forms' ),
 			'is_numeric'        => true,
 			'is_default_column' => false,
@@ -569,8 +569,8 @@ final class AddOn extends \GFFeedAddOn {
 
 		$conversation_url = $client->get_conversation_url( $conversation_id );
 
-		\gform_update_meta( $entry['id'], 'freescout_conversation_id', $conversation_id );
-		\gform_update_meta( $entry['id'], 'freescout_conversation_url', $conversation_url );
+		\gform_update_meta( $entry['id'], 'solvebeam_freescout_conversation_id', $conversation_id );
+		\gform_update_meta( $entry['id'], 'solvebeam_freescout_conversation_url', $conversation_url );
 
 		$this->add_note(
 			$entry['id'],
@@ -666,8 +666,8 @@ final class AddOn extends \GFFeedAddOn {
 			'callback' => function ( $args ) use ( $feeds ): void {
 				$entry = $args['entry'];
 
-				$conversation_id  = (int) \gform_get_meta( $entry['id'], 'freescout_conversation_id' );
-				$conversation_url = (string) \gform_get_meta( $entry['id'], 'freescout_conversation_url' );
+				$conversation_id  = (int) \gform_get_meta( $entry['id'], 'solvebeam_freescout_conversation_id' );
+				$conversation_url = (string) \gform_get_meta( $entry['id'], 'solvebeam_freescout_conversation_url' );
 
 				include __DIR__ . '/../admin/meta-box-entry-detail.php';
 			},

@@ -24,6 +24,14 @@ This Gravity Forms add-on creates a FreeScout conversation for each form entry, 
 
 The FreeScout API requires the [API & Webhooks module](https://freescout.net/module/api-webhooks/).
 
+== Gravity Forms ==
+
+This plugin is an add-on for [Gravity Forms](https://www.gravityforms.com/) and does nothing without it. Gravity Forms is a premium form plugin for WordPress: you build forms in the WordPress admin, and submissions are stored as entries on your own site.
+
+Gravity Forms is not available on WordPress.org and is not included with this plugin. You need to [buy a license](https://www.gravityforms.com/pricing/) and install it separately, version 2.5 or higher.
+
+This plugin is developed by SolveBeam and is not an official Gravity Forms add-on.
+
 == External services ==
 
 This plugin connects to the API of a [FreeScout](https://freescout.net/) installation, to create helpdesk conversations from Gravity Forms entries. FreeScout is open source, self-hosted help desk software. There is no central FreeScout service: the plugin only connects to the FreeScout URL that you enter under Forms » Settings » FreeScout. Without a URL and API key, it does not connect to any external service.
@@ -47,10 +55,11 @@ About the FreeScout software and website:
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/` and activate the plugin.
-2. In FreeScout, create an API key under Manage » API & Webhooks.
-3. In WordPress, go to Forms » Settings » FreeScout and enter the FreeScout URL and API key. Save, then choose the user that adds the internal notes.
-4. Go to the settings of a form, open FreeScout and add a feed.
+1. Install and activate [Gravity Forms](https://www.gravityforms.com/).
+2. Upload the plugin folder to `/wp-content/plugins/` and activate the plugin.
+3. In FreeScout, create an API key under Manage » API & Webhooks.
+4. In WordPress, go to Forms » Settings » FreeScout and enter the FreeScout URL and API key. Save, then choose the user that adds the internal notes.
+5. Go to the settings of a form, open FreeScout and add a feed.
 
 == Screenshots ==
 

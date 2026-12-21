@@ -22,7 +22,7 @@ This Gravity Forms add-on creates a FreeScout conversation for each form entry, 
 * Send an entry to FreeScout again from the entry detail page.
 * Supports conditional logic and delayed payment processing.
 
-The FreeScout API requires the [API & Webhooks module](https://freescout.net/module/api-webhooks/), a paid module for FreeScout that is sold separately.
+The FreeScout API requires the [API & Webhooks module](https://freescout.net/module/api-webhooks/), a paid module for FreeScout that is sold separately. Tags also require the paid [Tags module](https://freescout.net/module/tags/).
 
 == Gravity Forms ==
 
@@ -38,7 +38,8 @@ This plugin connects to the API of a [FreeScout](https://freescout.net/) install
 
 What is sent, and when:
 
-* **When a form is submitted and a FreeScout feed applies, or when you send an entry again:** the customer fields you mapped (email, and optionally first name, last name and phone), the subject, the message and the tags, plus the feed settings such as mailbox, status and assignee. By default the message contains all submitted form fields. You choose what is sent in the feed settings.
+* **When a form is submitted and a FreeScout feed applies, or when you send an entry again:** the customer fields you mapped (email, and optionally first name, last name and phone), the subject and the message, plus the feed settings such as mailbox, status and assignee. By default the message contains all submitted form fields. You choose what is sent in the feed settings.
+* **After the conversation is created, if you entered tags in the feed:** the tags, in a separate request.
 * **After the conversation is created, if you chose a user for internal notes:** a note with a link to the entry, the form title, the entry ID and the site name.
 * **When you open the FreeScout settings or feeds in the WordPress admin:** requests for the lists of mailboxes and users. No entry data is sent.
 

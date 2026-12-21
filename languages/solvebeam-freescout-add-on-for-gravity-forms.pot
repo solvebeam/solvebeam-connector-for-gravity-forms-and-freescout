@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T14:56:06+00:00\n"
+"POT-Creation-Date: 2026-12-21T15:08:34+00:00\n"
 "Project-Id-Version: SolveBeam FreeScout Add-On for Gravity Forms 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/solvebeam-freescout-add-on-for-gravity-forms\n"
 "X-Domain: solvebeam-freescout-add-on-for-gravity-forms\n"
@@ -61,7 +61,7 @@ msgstr ""
 
 #: psr-4/AddOn.php:212
 #: psr-4/AddOn.php:253
-#: psr-4/AddOn.php:665
+#: psr-4/AddOn.php:696
 msgid "FreeScout"
 msgstr ""
 
@@ -148,7 +148,7 @@ msgid "Tags"
 msgstr ""
 
 #: psr-4/AddOn.php:324
-msgid "Comma-separated list of tags."
+msgid "Comma-separated list of tags. Requires the paid Tags module in FreeScout."
 msgstr ""
 
 #: psr-4/AddOn.php:328
@@ -200,30 +200,36 @@ msgstr ""
 msgid "The entry has no customer email address."
 msgstr ""
 
-#: psr-4/AddOn.php:547
+#: psr-4/AddOn.php:540
 msgid "Entry not sent to FreeScout: the FreeScout URL and API key are not configured."
 msgstr ""
 
 #. translators: %s: Error message.
-#: psr-4/AddOn.php:561
+#: psr-4/AddOn.php:554
 #, php-format
 msgid "Could not create FreeScout conversation: %s"
 msgstr ""
 
 #. translators: 1: Conversation ID, 2: Conversation URL.
-#: psr-4/AddOn.php:579
+#: psr-4/AddOn.php:572
 #, php-format
 msgid "FreeScout conversation #%1$d created: %2$s"
 msgstr ""
 
+#. translators: %s: Error message.
+#: psr-4/AddOn.php:614
+#, php-format
+msgid "Could not add tags to the FreeScout conversation: %s"
+msgstr ""
+
 #. translators: 1: Entry URL, 2: Form title, 3: Entry ID, 4: Site name.
-#: psr-4/AddOn.php:620
+#: psr-4/AddOn.php:651
 #, php-format
 msgid "Gravity Forms entry: <a href=\"%1$s\">%2$s #%3$d</a> on %4$s"
 msgstr ""
 
 #. translators: %s: Error message.
-#: psr-4/AddOn.php:641
+#: psr-4/AddOn.php:672
 #, php-format
 msgid "Could not add internal note to the FreeScout conversation: %s"
 msgstr ""

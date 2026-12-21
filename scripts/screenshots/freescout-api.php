@@ -119,6 +119,10 @@ function next_id( string $type, int $start ): int {
 			return response( 201, [], [ 'resource-id' => (string) next_id( 'thread', 5120 ) ] );
 		}
 
+		if ( 'PUT' === $method && 1 === \preg_match( '#^/api/conversations/\d+/tags$#', $path ) ) {
+			return response( 204 );
+		}
+
 		return response( 404, [ 'message' => 'Not found' ] );
 	},
 	10,

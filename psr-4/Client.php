@@ -217,4 +217,16 @@ final class Client {
 
 		return $this->get_resource_id( $response );
 	}
+
+	/**
+	 * Update conversation tags, this replaces all tags of the conversation.
+	 *
+	 * @link https://api-docs.freescout.net/#update-conversation-tags
+	 * @param int      $conversation_id Conversation ID.
+	 * @param string[] $tags            Tag names.
+	 * @return void
+	 */
+	public function update_conversation_tags( int $conversation_id, array $tags ): void {
+		$this->request( 'PUT', 'conversations/' . $conversation_id . '/tags', [ 'tags' => $tags ] );
+	}
 }

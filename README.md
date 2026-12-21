@@ -14,7 +14,8 @@ Send Gravity Forms entries to FreeScout as conversations, with links back and fo
 1. A form is submitted and a FreeScout feed of the form matches.
 2. The add-on creates a conversation in the chosen FreeScout mailbox (`POST /api/conversations`), with the customer from the mapped fields and the message (`{all_fields}` by default) as the customer thread.
 3. The conversation ID and URL are stored as entry meta (`solvebeam_freescout_conversation_id`, `solvebeam_freescout_conversation_url`) and in an entry note.
-4. If a note user is set, the add-on adds an internal note to the conversation with a link back to the entry (`POST /api/conversations/{id}/threads`).
+4. If the feed has tags, the add-on adds them to the conversation (`PUT /api/conversations/{id}/tags`), because the API ignores tags when creating a conversation. This requires the [Tags module](https://freescout.net/module/tags/).
+5. If a note user is set, the add-on adds an internal note to the conversation with a link back to the entry (`POST /api/conversations/{id}/threads`).
 
 The entry detail page has a FreeScout meta box with a link to the conversation and a button to send the entry again.
 

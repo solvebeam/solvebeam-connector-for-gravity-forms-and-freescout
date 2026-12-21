@@ -321,7 +321,7 @@ final class AddOn extends \GFFeedAddOn {
 						'label'   => \__( 'Tags', 'solvebeam-freescout-add-on-for-gravity-forms' ),
 						'type'    => 'text',
 						'class'   => 'medium merge-tag-support mt-position-right mt-hide_all_fields',
-						'tooltip' => \__( 'Comma-separated list of tags.', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'tooltip' => \__( 'Comma-separated list of tags. Requires the paid Tags module in FreeScout.', 'solvebeam-freescout-add-on-for-gravity-forms' ),
 					],
 					[
 						'name'    => 'imported',
@@ -520,13 +520,6 @@ final class AddOn extends \GFFeedAddOn {
 			$conversation['assignTo'] = $assign_to;
 		}
 
-		$tags = $this->replace_merge_tags( (string) ( $meta['tags'] ?? '' ), $form, $entry, 'text' );
-		$tags = \array_values( \array_filter( \array_map( 'trim', \explode( ',', $tags ) ) ) );
-
-		if ( [] !== $tags ) {
-			$conversation['tags'] = $tags;
-		}
-
 		return $conversation;
 	}
 
@@ -583,9 +576,47 @@ final class AddOn extends \GFFeedAddOn {
 			'success'
 		);
 
+		$this->add_freescout_tags( $client, $conversation_id, $feed, $entry, $form );
+
 		$this->add_freescout_note( $client, $conversation_id, $entry, $form );
 
 		return $entry;
+	}
+
+	/**
+	 * Add the tags of the feed to the FreeScout conversation.
+	 *
+	 * The FreeScout API ignores tags when creating a conversation, so they need a separate request.
+	 *
+	 * @link https://api-docs.freescout.net/#update-conversation-tags
+	 * @param Client               $client          Client.
+	 * @param int                  $conversation_id Conversation ID.
+	 * @param array<string, mixed> $feed            Feed.
+	 * @param array<string, mixed> $entry           Entry.
+	 * @param array<string, mixed> $form            Form.
+	 * @return void
+	 */
+	private function add_freescout_tags( Client $client, int $conversation_id, array $feed, array $entry, array $form ): void {
+		$tags = $this->replace_merge_tags( (string) ( $feed['meta']['tags'] ?? '' ), $form, $entry, 'text' );
+		$tags = \array_values( \array_filter( \array_map( 'trim', \explode( ',', $tags ) ), static fn ( string $tag ): bool => '' !== $tag ) );
+
+		if ( [] === $tags ) {
+			return;
+		}
+
+		try {
+			$client->update_conversation_tags( $conversation_id, $tags );
+		} catch ( \Exception $e ) {
+			$this->add_note(
+				$entry['id'],
+				\sprintf(
+					/* translators: %s: Error message. */
+					\__( 'Could not add tags to the FreeScout conversation: %s', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+					$e->getMessage()
+				),
+				'warning'
+			);
+		}
 	}
 
 	/**

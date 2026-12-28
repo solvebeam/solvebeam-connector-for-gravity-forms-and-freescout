@@ -1,4 +1,4 @@
-=== SolveBeam FreeScout Add-On for Gravity Forms ===
+=== SolveBeam Connector for Gravity Forms and FreeScout ===
 Contributors: solvebeam, remcotolsma
 Tags: gravity forms, freescout, helpdesk, support, tickets
 Requires at least: 6.8

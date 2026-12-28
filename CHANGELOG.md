@@ -13,5 +13,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Create a FreeScout conversation for Gravity Forms entries, with links between the entry and the conversation.
 
-[unreleased]: https://github.com/solvebeam/solvebeam-freescout-add-on-for-gravity-forms/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/solvebeam/solvebeam-freescout-add-on-for-gravity-forms/releases/tag/v1.0.0
+[unreleased]: https://github.com/solvebeam/solvebeam-connector-for-gravity-forms-and-freescout/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/solvebeam/solvebeam-connector-for-gravity-forms-and-freescout/releases/tag/v1.0.0

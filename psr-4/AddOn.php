@@ -34,32 +34,32 @@ final class AddOn extends \GFFeedAddOn {
 	protected $_min_gravityforms_version = '2.5';
 
 	/**
-	 * Slug, maximum length is 50 characters.
+	 * Slug, maximum length is 50 characters, so shorter than the plugin slug.
 	 *
 	 * @var string
 	 */
-	protected $_slug = 'solvebeam-freescout-add-on-for-gravity-forms';
+	protected $_slug = 'solvebeam-freescout';
 
 	/**
 	 * Path.
 	 *
 	 * @var string
 	 */
-	protected $_path = 'solvebeam-freescout-add-on-for-gravity-forms/solvebeam-freescout-add-on-for-gravity-forms.php';
+	protected $_path = 'solvebeam-connector-for-gravity-forms-and-freescout/solvebeam-connector-for-gravity-forms-and-freescout.php';
 
 	/**
 	 * Full path.
 	 *
 	 * @var string
 	 */
-	protected $_full_path = __DIR__ . '/../solvebeam-freescout-add-on-for-gravity-forms.php';
+	protected $_full_path = __DIR__ . '/../solvebeam-connector-for-gravity-forms-and-freescout.php';
 
 	/**
 	 * Title.
 	 *
 	 * @var string
 	 */
-	protected $_title = 'SolveBeam FreeScout Add-On for Gravity Forms';
+	protected $_title = 'SolveBeam Connector for Gravity Forms and FreeScout';
 
 	/**
 	 * Short title.
@@ -98,7 +98,7 @@ final class AddOn extends \GFFeedAddOn {
 
 		$this->add_delayed_payment_support(
 			[
-				'option_label' => \__( 'Send to FreeScout only when payment is received.', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+				'option_label' => \__( 'Send to FreeScout only when payment is received.', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 			]
 		);
 
@@ -209,12 +209,12 @@ final class AddOn extends \GFFeedAddOn {
 	public function plugin_settings_fields() {
 		return [
 			[
-				'title'       => \__( 'FreeScout', 'solvebeam-freescout-add-on-for-gravity-forms' ),
-				'description' => \__( 'The FreeScout API requires the API & Webhooks module. Create an API key in FreeScout under Manage » API & Webhooks.', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+				'title'       => \__( 'FreeScout', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
+				'description' => \__( 'The FreeScout API requires the API & Webhooks module. Create an API key in FreeScout under Manage » API & Webhooks.', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 				'fields'      => [
 					[
 						'name'        => 'url',
-						'label'       => \__( 'FreeScout URL', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'       => \__( 'FreeScout URL', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'        => 'text',
 						'input_type'  => 'url',
 						'class'       => 'medium',
@@ -223,7 +223,7 @@ final class AddOn extends \GFFeedAddOn {
 					],
 					[
 						'name'       => 'api_key',
-						'label'      => \__( 'API key', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'      => \__( 'API key', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'       => 'text',
 						'input_type' => 'password',
 						'class'      => 'medium',
@@ -231,10 +231,10 @@ final class AddOn extends \GFFeedAddOn {
 					],
 					[
 						'name'    => 'note_user_id',
-						'label'   => \__( 'Note user', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'   => \__( 'Note user', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'    => 'select',
-						'tooltip' => \__( 'The FreeScout user that adds the internal note with a link to the Gravity Forms entry. Save the URL and API key first to load the users.', 'solvebeam-freescout-add-on-for-gravity-forms' ),
-						'choices' => $this->get_user_choices( \__( '— No internal note —', 'solvebeam-freescout-add-on-for-gravity-forms' ) ),
+						'tooltip' => \__( 'The FreeScout user that adds the internal note with a link to the Gravity Forms entry. Save the URL and API key first to load the users.', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
+						'choices' => $this->get_user_choices( \__( '— No internal note —', 'solvebeam-connector-for-gravity-forms-and-freescout' ) ),
 					],
 				],
 			],
@@ -250,133 +250,133 @@ final class AddOn extends \GFFeedAddOn {
 	public function feed_settings_fields() {
 		return [
 			[
-				'title'  => \__( 'FreeScout', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+				'title'  => \__( 'FreeScout', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 				'fields' => [
 					[
 						'name'     => 'feed_name',
-						'label'    => \__( 'Feed name', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'    => \__( 'Feed name', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'     => 'text',
 						'class'    => 'medium',
 						'required' => true,
 					],
 					[
 						'name'     => 'mailbox_id',
-						'label'    => \__( 'Mailbox', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'    => \__( 'Mailbox', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'     => 'select',
 						'required' => true,
 						'choices'  => $this->get_choices(
 							fn ( Client $client ) => $client->get_mailboxes(),
 							fn ( array $mailbox ) => \sprintf( '%s (%s)', $mailbox['name'] ?? '', $mailbox['email'] ?? '' ),
-							\__( '— Select mailbox —', 'solvebeam-freescout-add-on-for-gravity-forms' )
+							\__( '— Select mailbox —', 'solvebeam-connector-for-gravity-forms-and-freescout' )
 						),
 					],
 					[
 						'name'          => 'conversation_type',
-						'label'         => \__( 'Type', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'         => \__( 'Type', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'          => 'select',
 						'default_value' => 'email',
 						'choices'       => [
 							[
-								'label' => \__( 'Email', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Email', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 								'value' => 'email',
 							],
 							[
-								'label' => \__( 'Phone', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Phone', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 								'value' => 'phone',
 							],
 							[
-								'label' => \__( 'Chat', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Chat', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 								'value' => 'chat',
 							],
 						],
 					],
 					[
 						'name'          => 'status',
-						'label'         => \__( 'Status', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'         => \__( 'Status', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'          => 'select',
 						'default_value' => 'active',
 						'choices'       => [
 							[
-								'label' => \__( 'Active', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Active', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 								'value' => 'active',
 							],
 							[
-								'label' => \__( 'Pending', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Pending', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 								'value' => 'pending',
 							],
 							[
-								'label' => \__( 'Closed', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Closed', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 								'value' => 'closed',
 							],
 						],
 					],
 					[
 						'name'    => 'assign_to',
-						'label'   => \__( 'Assign to', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'   => \__( 'Assign to', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'    => 'select',
-						'choices' => $this->get_user_choices( \__( '— Unassigned —', 'solvebeam-freescout-add-on-for-gravity-forms' ) ),
+						'choices' => $this->get_user_choices( \__( '— Unassigned —', 'solvebeam-connector-for-gravity-forms-and-freescout' ) ),
 					],
 					[
 						'name'    => 'tags',
-						'label'   => \__( 'Tags', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'   => \__( 'Tags', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'    => 'text',
 						'class'   => 'medium merge-tag-support mt-position-right mt-hide_all_fields',
-						'tooltip' => \__( 'Comma-separated list of tags. Requires the paid Tags module in FreeScout.', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'tooltip' => \__( 'Comma-separated list of tags. Requires the paid Tags module in FreeScout.', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 					],
 					[
 						'name'    => 'imported',
-						'label'   => \__( 'Notifications', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'   => \__( 'Notifications', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'    => 'checkbox',
 						'choices' => [
 							[
 								'name'  => 'imported',
-								'label' => \__( 'Create the conversation as imported, FreeScout then sends no emails or notifications (no auto reply).', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Create the conversation as imported, FreeScout then sends no emails or notifications (no auto reply).', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 							],
 						],
 					],
 					[
 						'name'  => 'condition',
-						'label' => \__( 'Condition', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label' => \__( 'Condition', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'  => 'feed_condition',
 					],
 				],
 			],
 			[
-				'title'  => \__( 'Customer', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+				'title'  => \__( 'Customer', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 				'fields' => [
 					[
 						'name'      => 'field_map_customer',
-						'label'     => \__( 'Fields', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'     => \__( 'Fields', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'      => 'field_map',
 						'field_map' => [
 							[
 								'name'       => 'email',
-								'label'      => \__( 'Email', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label'      => \__( 'Email', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 								'required'   => true,
 								'field_type' => [ 'email', 'hidden' ],
 							],
 							[
 								'name'  => 'firstName',
-								'label' => \__( 'First name', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'First name', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 							],
 							[
 								'name'  => 'lastName',
-								'label' => \__( 'Last name', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Last name', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 							],
 							[
 								'name'  => 'phone',
-								'label' => \__( 'Phone', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+								'label' => \__( 'Phone', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 							],
 						],
 					],
 				],
 			],
 			[
-				'title'  => \__( 'Message', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+				'title'  => \__( 'Message', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 				'fields' => [
 					[
 						'name'          => 'subject',
-						'label'         => \__( 'Subject', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'         => \__( 'Subject', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'          => 'text',
 						'class'         => 'large merge-tag-support mt-position-right mt-hide_all_fields',
 						'default_value' => '{form_title}',
@@ -384,7 +384,7 @@ final class AddOn extends \GFFeedAddOn {
 					],
 					[
 						'name'          => 'message',
-						'label'         => \__( 'Message', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+						'label'         => \__( 'Message', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 						'type'          => 'textarea',
 						'class'         => 'large merge-tag-support mt-position-right',
 						'default_value' => '{all_fields}',
@@ -402,7 +402,7 @@ final class AddOn extends \GFFeedAddOn {
 	 */
 	public function feed_list_columns() {
 		return [
-			'feed_name' => \__( 'Name', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+			'feed_name' => \__( 'Name', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 		];
 	}
 
@@ -436,7 +436,7 @@ final class AddOn extends \GFFeedAddOn {
 	 */
 	public function get_entry_meta( $entry_meta, $form_id ) {
 		$entry_meta['solvebeam_freescout_conversation_id'] = [
-			'label'             => \__( 'FreeScout conversation', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+			'label'             => \__( 'FreeScout conversation', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 			'is_numeric'        => true,
 			'is_default_column' => false,
 		];
@@ -485,7 +485,7 @@ final class AddOn extends \GFFeedAddOn {
 		}
 
 		if ( ! \array_key_exists( 'email', $customer ) ) {
-			throw new \Exception( \esc_html__( 'The entry has no customer email address.', 'solvebeam-freescout-add-on-for-gravity-forms' ) );
+			throw new \Exception( \esc_html__( 'The entry has no customer email address.', 'solvebeam-connector-for-gravity-forms-and-freescout' ) );
 		}
 
 		$subject = $this->replace_merge_tags( (string) ( $meta['subject'] ?? '' ), $form, $entry, 'text' );
@@ -537,7 +537,7 @@ final class AddOn extends \GFFeedAddOn {
 		if ( null === $client ) {
 			$this->add_note(
 				$entry['id'],
-				\__( 'Entry not sent to FreeScout: the FreeScout URL and API key are not configured.', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+				\__( 'Entry not sent to FreeScout: the FreeScout URL and API key are not configured.', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 				'error'
 			);
 
@@ -551,7 +551,7 @@ final class AddOn extends \GFFeedAddOn {
 				$entry['id'],
 				\sprintf(
 					/* translators: %s: Error message. */
-					\__( 'Could not create FreeScout conversation: %s', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+					\__( 'Could not create FreeScout conversation: %s', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 					$e->getMessage()
 				),
 				'error'
@@ -569,7 +569,7 @@ final class AddOn extends \GFFeedAddOn {
 			$entry['id'],
 			\sprintf(
 				/* translators: 1: Conversation ID, 2: Conversation URL. */
-				\__( 'FreeScout conversation #%1$d created: %2$s', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+				\__( 'FreeScout conversation #%1$d created: %2$s', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 				$conversation_id,
 				$conversation_url
 			),
@@ -611,7 +611,7 @@ final class AddOn extends \GFFeedAddOn {
 				$entry['id'],
 				\sprintf(
 					/* translators: %s: Error message. */
-					\__( 'Could not add tags to the FreeScout conversation: %s', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+					\__( 'Could not add tags to the FreeScout conversation: %s', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 					$e->getMessage()
 				),
 				'warning'
@@ -648,7 +648,7 @@ final class AddOn extends \GFFeedAddOn {
 
 		$text = \sprintf(
 			/* translators: 1: Entry URL, 2: Form title, 3: Entry ID, 4: Site name. */
-			\__( 'Gravity Forms entry: <a href="%1$s">%2$s #%3$d</a> on %4$s', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+			\__( 'Gravity Forms entry: <a href="%1$s">%2$s #%3$d</a> on %4$s', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 			\esc_url( $entry_url ),
 			\esc_html( (string) $form['title'] ),
 			(int) $entry['id'],
@@ -669,7 +669,7 @@ final class AddOn extends \GFFeedAddOn {
 				$entry['id'],
 				\sprintf(
 					/* translators: %s: Error message. */
-					\__( 'Could not add internal note to the FreeScout conversation: %s', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+					\__( 'Could not add internal note to the FreeScout conversation: %s', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 					$e->getMessage()
 				),
 				'warning'
@@ -693,7 +693,7 @@ final class AddOn extends \GFFeedAddOn {
 		}
 
 		$meta_boxes['solvebeam_freescout'] = [
-			'title'    => \__( 'FreeScout', 'solvebeam-freescout-add-on-for-gravity-forms' ),
+			'title'    => \__( 'FreeScout', 'solvebeam-connector-for-gravity-forms-and-freescout' ),
 			'callback' => function ( $args ) use ( $feeds ): void {
 				$entry = $args['entry'];
 

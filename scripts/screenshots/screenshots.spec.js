@@ -93,7 +93,7 @@ test.describe( 'Screenshots', () => {
 		await visitAdminPage(
 			page,
 			baseURL,
-			`page=gf_edit_forms&view=settings&subview=solvebeam-freescout-add-on-for-gravity-forms&id=${ state.form_id }&fid=${ state.feed_id }`
+			`page=gf_edit_forms&view=settings&subview=solvebeam-freescout&id=${ state.form_id }&fid=${ state.feed_id }`
 		);
 		await hideNotices( page );
 		await settle( page );
@@ -105,7 +105,7 @@ test.describe( 'Screenshots', () => {
 		await visitAdminPage(
 			page,
 			baseURL,
-			`page=gf_edit_forms&view=settings&subview=solvebeam-freescout-add-on-for-gravity-forms&id=${ state.form_id }&fid=${ state.feed_id }`
+			`page=gf_edit_forms&view=settings&subview=solvebeam-freescout&id=${ state.form_id }&fid=${ state.feed_id }`
 		);
 		await hideNotices( page );
 
@@ -141,7 +141,7 @@ test.describe( 'Screenshots', () => {
 		await visitAdminPage(
 			page,
 			baseURL,
-			'page=gf_settings&subview=solvebeam-freescout-add-on-for-gravity-forms'
+			'page=gf_settings&subview=solvebeam-freescout'
 		);
 		await hideNotices( page );
 		await settle( page );

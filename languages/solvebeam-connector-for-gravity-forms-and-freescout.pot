@@ -9,33 +9,33 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-21T15:08:34+00:00\n"
-"Project-Id-Version: SolveBeam FreeScout Add-On for Gravity Forms 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/solvebeam-freescout-add-on-for-gravity-forms\n"
-"X-Domain: solvebeam-freescout-add-on-for-gravity-forms\n"
+"Project-Id-Version: SolveBeam Connector for Gravity Forms and FreeScout 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/solvebeam-connector-for-gravity-forms-and-freescout\n"
+"X-Domain: solvebeam-connector-for-gravity-forms-and-freescout\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: solvebeam-freescout-add-on-for-gravity-forms.php:11
-msgid "SolveBeam FreeScout Add-On for Gravity Forms"
+#: solvebeam-connector-for-gravity-forms-and-freescout.php:11
+msgid "SolveBeam Connector for Gravity Forms and FreeScout"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: solvebeam-freescout-add-on-for-gravity-forms.php:12
-msgid "https://www.solvebeam.com/wordpress/plugins/solvebeam-freescout-add-on-for-gravity-forms/"
+#: solvebeam-connector-for-gravity-forms-and-freescout.php:12
+msgid "https://www.solvebeam.com/wordpress/plugins/solvebeam-connector-for-gravity-forms-and-freescout/"
 msgstr ""
 
 #. Description of the plugin
-#: solvebeam-freescout-add-on-for-gravity-forms.php:13
+#: solvebeam-connector-for-gravity-forms-and-freescout.php:13
 msgid "Send Gravity Forms entries to FreeScout as conversations, with links back and forth between the entry and the conversation."
 msgstr ""
 
 #. Author of the plugin
-#: solvebeam-freescout-add-on-for-gravity-forms.php:18
+#: solvebeam-connector-for-gravity-forms-and-freescout.php:18
 msgid "SolveBeam"
 msgstr ""
 
 #. Author URI of the plugin
-#: solvebeam-freescout-add-on-for-gravity-forms.php:19
+#: solvebeam-connector-for-gravity-forms-and-freescout.php:19
 msgid "https://www.solvebeam.com/"
 msgstr ""
 

@@ -119,7 +119,7 @@ function seed(): void {
 	$mu_plugin = <<<'PHP'
 		<?php
 		// Fictitious FreeScout API for the screenshots, `seed.php clean` removes this file.
-		require WP_PLUGIN_DIR . '/solvebeam-freescout-add-on-for-gravity-forms-dev/scripts/screenshots/freescout-api.php';
+		require WP_PLUGIN_DIR . '/solvebeam-connector-for-gravity-forms-and-freescout-dev/scripts/screenshots/freescout-api.php';
 
 		PHP;
 
@@ -132,7 +132,7 @@ function seed(): void {
 	\delete_option( 'solvebeam_freescout_screenshots_thread_id' );
 
 	set_option(
-		'gravityformsaddon_solvebeam-freescout-add-on-for-gravity-forms_settings',
+		'gravityformsaddon_solvebeam-freescout_settings',
 		[
 			'url'          => 'https://freescout.example.com',
 			'api_key'      => 'screenshots',
@@ -239,7 +239,7 @@ function seed(): void {
 			'subject'                          => '{Topic:4}: {form_title}',
 			'message'                          => '{all_fields}',
 		],
-		'solvebeam-freescout-add-on-for-gravity-forms'
+		'solvebeam-freescout'
 	);
 
 	if ( \is_wp_error( $feed_id ) ) {

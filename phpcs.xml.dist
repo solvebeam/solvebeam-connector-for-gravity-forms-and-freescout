@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 
-<ruleset name="SolveBeam FreeScout Add-On for Gravity Forms">
+<ruleset name="SolveBeam Connector for Gravity Forms and FreeScout">
 	<file>.</file>
 
 	<exclude-pattern type="relative">^blocks/*</exclude-pattern>

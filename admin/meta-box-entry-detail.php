@@ -23,13 +23,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p>
 	<?php if ( $conversation_id > 0 ) : ?>
 
-		<?php esc_html_e( 'Conversation:', 'solvebeam-freescout-add-on-for-gravity-forms' ); ?>
+		<?php esc_html_e( 'Conversation:', 'solvebeam-connector-for-gravity-forms-and-freescout' ); ?>
 
 		<a href="<?php echo esc_url( $conversation_url ); ?>" target="_blank" rel="noopener noreferrer">#<?php echo esc_html( (string) $conversation_id ); ?></a>
 
 	<?php else : ?>
 
-		<?php esc_html_e( 'This entry has not been sent to FreeScout.', 'solvebeam-freescout-add-on-for-gravity-forms' ); ?>
+		<?php esc_html_e( 'This entry has not been sent to FreeScout.', 'solvebeam-connector-for-gravity-forms-and-freescout' ); ?>
 
 	<?php endif; ?>
 </p>
@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <hr>
 
 <p>
-	<?php esc_html_e( 'Send this entry to FreeScout again, this creates a new conversation:', 'solvebeam-freescout-add-on-for-gravity-forms' ); ?>
+	<?php esc_html_e( 'Send this entry to FreeScout again, this creates a new conversation:', 'solvebeam-connector-for-gravity-forms-and-freescout' ); ?>
 </p>
 
 <ul>
@@ -60,4 +60,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 wp_nonce_field( 'solvebeam_freescout_resend', 'solvebeam_freescout_resend_nonce' );
 
-submit_button( __( 'Send to FreeScout', 'solvebeam-freescout-add-on-for-gravity-forms' ), 'secondary', 'solvebeam_freescout_resend', false );
+submit_button( __( 'Send to FreeScout', 'solvebeam-connector-for-gravity-forms-and-freescout' ), 'secondary', 'solvebeam_freescout_resend', false );

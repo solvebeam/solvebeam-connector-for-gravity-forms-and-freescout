@@ -14,8 +14,8 @@
 		"https://downloads.wordpress.org/plugin/query-monitor.zip"
 	],
 	"mappings": {
-		"wp-content/plugins/solvebeam-connector-for-gravity-forms-and-freescout-dev": "./",
-		"wp-content/plugins/solvebeam-connector-for-gravity-forms-and-freescout": "./build/solvebeam-connector-for-gravity-forms-and-freescout/"
+		"wp-content/plugins/solvebeam-connector-for-gravity-forms-freescout-dev": "./",
+		"wp-content/plugins/solvebeam-connector-for-gravity-forms-freescout": "./build/solvebeam-connector-for-gravity-forms-freescout/"
 	},
 	"testsEnvironment": false
 }

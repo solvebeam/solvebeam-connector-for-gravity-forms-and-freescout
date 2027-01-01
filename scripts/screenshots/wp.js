@@ -11,7 +11,7 @@ const root = path.join( __dirname, '../..' );
 
 // The build, not the `-dev` source, so the screenshots show what is released.
 const plugin =
-	'solvebeam-connector-for-gravity-forms-and-freescout/solvebeam-connector-for-gravity-forms-and-freescout';
+	'solvebeam-connector-for-gravity-forms-freescout/solvebeam-connector-for-gravity-forms-freescout';
 
 // Plugins that stay active, the others in `.wp-env.json` clutter the admin.
 const keepActive = [
@@ -25,7 +25,7 @@ const keepActive = [
  * mapping of the source in `.wp-env.json`.
  */
 const seedFile =
-	'wp-content/plugins/solvebeam-connector-for-gravity-forms-and-freescout-dev/scripts/screenshots/seed.php';
+	'wp-content/plugins/solvebeam-connector-for-gravity-forms-freescout-dev/scripts/screenshots/seed.php';
 
 /**
  * Set the status of a plugin.

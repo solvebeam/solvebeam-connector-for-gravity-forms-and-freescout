@@ -3,7 +3,7 @@ parameters:
     paths:
         - admin/
         - psr-4/
-        - solvebeam-connector-for-gravity-forms-and-freescout.php
+        - solvebeam-connector-for-gravity-forms-freescout.php
     scanDirectories:
         - packages/pronamic/gravityforms
     ignoreErrors:

@@ -119,7 +119,7 @@ function seed(): void {
 	$mu_plugin = <<<'PHP'
 		<?php
 		// Fictitious FreeScout API for the screenshots, `seed.php clean` removes this file.
-		require WP_PLUGIN_DIR . '/solvebeam-connector-for-gravity-forms-and-freescout-dev/scripts/screenshots/freescout-api.php';
+		require WP_PLUGIN_DIR . '/solvebeam-connector-for-gravity-forms-freescout-dev/scripts/screenshots/freescout-api.php';
 
 		PHP;
 

@@ -1,5 +1,5 @@
 {
-	"name": "solvebeam/solvebeam-connector-for-gravity-forms-and-freescout",
+	"name": "solvebeam/solvebeam-connector-for-gravity-forms-freescout",
 	"description": "Send Gravity Forms entries to FreeScout as conversations, with links back and forth between the entry and the conversation.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
@@ -60,7 +60,7 @@
 				"woocommerce/action-scheduler"
 			]
 		},
-		"wp-slug": "solvebeam-connector-for-gravity-forms-and-freescout"
+		"wp-slug": "solvebeam-connector-for-gravity-forms-freescout"
 	},
 	"scripts": {
 		"build": [
@@ -74,15 +74,15 @@
 			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/"
 		],
 		"build:archive:wordpress-org": [
-			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore --exclude=/languages/ ./build/stage-1/ ./build/solvebeam-connector-for-gravity-forms-and-freescout/",
-			"perl -ni -e 'print unless /^ \\* (Requires Plugins|Domain Path):/' ./build/solvebeam-connector-for-gravity-forms-and-freescout/solvebeam-connector-for-gravity-forms-and-freescout.php",
-			"vendor/bin/wp dist-archive ./build/solvebeam-connector-for-gravity-forms-and-freescout/ --plugin-dirname=solvebeam-connector-for-gravity-forms-and-freescout --force"
+			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore --exclude=/languages/ ./build/stage-1/ ./build/solvebeam-connector-for-gravity-forms-freescout/",
+			"perl -ni -e 'print unless /^ \\* (Requires Plugins|Domain Path):/' ./build/solvebeam-connector-for-gravity-forms-freescout/solvebeam-connector-for-gravity-forms-freescout.php",
+			"vendor/bin/wp dist-archive ./build/solvebeam-connector-for-gravity-forms-freescout/ --plugin-dirname=solvebeam-connector-for-gravity-forms-freescout --force"
 		],
 		"build:archive:standalone": [
-			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/solvebeam-connector-for-gravity-forms-and-freescout-standalone/",
-			"vendor/bin/wp i18n make-pot ./build/solvebeam-connector-for-gravity-forms-and-freescout-standalone/ --slug=solvebeam-connector-for-gravity-forms-and-freescout",
-			"vendor/bin/wp i18n make-mo ./build/solvebeam-connector-for-gravity-forms-and-freescout-standalone/languages/",
-			"vendor/bin/wp dist-archive ./build/solvebeam-connector-for-gravity-forms-and-freescout-standalone/ --plugin-dirname=solvebeam-connector-for-gravity-forms-and-freescout --filename-format={name}-standalone.{version} --force"
+			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/solvebeam-connector-for-gravity-forms-freescout-standalone/",
+			"vendor/bin/wp i18n make-pot ./build/solvebeam-connector-for-gravity-forms-freescout-standalone/ --slug=solvebeam-connector-for-gravity-forms-freescout",
+			"vendor/bin/wp i18n make-mo ./build/solvebeam-connector-for-gravity-forms-freescout-standalone/languages/",
+			"vendor/bin/wp dist-archive ./build/solvebeam-connector-for-gravity-forms-freescout-standalone/ --plugin-dirname=solvebeam-connector-for-gravity-forms-freescout --filename-format={name}-standalone.{version} --force"
 		],
 		"build:wordpress-org": [
 			"@build:prepare",
@@ -92,11 +92,11 @@
 			"@build:prepare",
 			"@build:archive:standalone"
 		],
-		"dist-archive": "wp dist-archive . --plugin-dirname=solvebeam-connector-for-gravity-forms-and-freescout",
+		"dist-archive": "wp dist-archive . --plugin-dirname=solvebeam-connector-for-gravity-forms-freescout",
 		"make-pot": [
 			"@build:standalone",
-			"rsync --recursive --delete --verbose ./build/solvebeam-connector-for-gravity-forms-and-freescout-standalone/languages/ ./languages/",
-			"vendor/bin/wp i18n update-po ./languages/solvebeam-connector-for-gravity-forms-and-freescout.pot"
+			"rsync --recursive --delete --verbose ./build/solvebeam-connector-for-gravity-forms-freescout-standalone/languages/ ./languages/",
+			"vendor/bin/wp i18n update-po ./languages/solvebeam-connector-for-gravity-forms-freescout.pot"
 		],
 		"phpcs": "vendor/bin/phpcs",
 		"phpcbf": "vendor/bin/phpcbf",

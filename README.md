@@ -55,8 +55,8 @@ The `.wp-env.json` maps the plugin twice into the WordPress environment:
 
 | Mount path | Source | Purpose |
 |---|---|---|
-| `wp-content/plugins/solvebeam-connector-for-gravity-forms-and-freescout-dev` | `./` | Live development (including dev files) |
-| `wp-content/plugins/solvebeam-connector-for-gravity-forms-and-freescout` | `./build/solvebeam-connector-for-gravity-forms-and-freescout/` | Built WordPress.org version |
+| `wp-content/plugins/solvebeam-connector-for-gravity-forms-freescout-dev` | `./` | Live development (including dev files) |
+| `wp-content/plugins/solvebeam-connector-for-gravity-forms-freescout` | `./build/solvebeam-connector-for-gravity-forms-freescout/` | Built WordPress.org version |
 
 This lets you test both the raw source and the production build side-by-side.
 
@@ -93,13 +93,13 @@ This builds two variants, `composer run build:wordpress-org` and `composer run b
 
 | Variant | ZIP | Difference |
 |---|---|---|
-| WordPress.org | `build/solvebeam-connector-for-gravity-forms-and-freescout.{version}.zip` | Without the `Requires Plugins` and `Domain Path` headers and the `languages/` folder: Gravity Forms is not available on WordPress.org, and translations come from translate.wordpress.org. |
-| Standalone | `build/solvebeam-connector-for-gravity-forms-and-freescout-standalone.{version}.zip` | With these headers and the bundled translations. |
+| WordPress.org | `build/solvebeam-connector-for-gravity-forms-freescout.{version}.zip` | Without the `Requires Plugins` and `Domain Path` headers and the `languages/` folder: Gravity Forms is not available on WordPress.org, and translations come from translate.wordpress.org. |
+| Standalone | `build/solvebeam-connector-for-gravity-forms-freescout-standalone.{version}.zip` | With these headers and the bundled translations. |
 
 The build uses a **two-step rsync** process:
 
 1. Copies the source (respecting `.distignore`) to `build/stage-1/`, then runs `composer install --no-dev` there to get production-only dependencies.
-2. Copies `build/stage-1/` (again respecting `.distignore`) to `build/solvebeam-connector-for-gravity-forms-and-freescout/` and `build/solvebeam-connector-for-gravity-forms-and-freescout-standalone/` to strip any remaining dev artifacts, then adjusts the headers (WordPress.org) or generates the `.pot` / `.mo` translation files (standalone) and creates the ZIPs via `wp dist-archive`.
+2. Copies `build/stage-1/` (again respecting `.distignore`) to `build/solvebeam-connector-for-gravity-forms-freescout/` and `build/solvebeam-connector-for-gravity-forms-freescout-standalone/` to strip any remaining dev artifacts, then adjusts the headers (WordPress.org) or generates the `.pot` / `.mo` translation files (standalone) and creates the ZIPs via `wp dist-archive`.
 
 ### Translations
 
@@ -112,7 +112,7 @@ composer run make-pot
 After updating the POT/PO files, AI can be useful for filling untranslated strings in a locale file, for example:
 
 ```text
-Can you translate the untranslated texts in languages/solvebeam-connector-for-gravity-forms-and-freescout-nl_NL.po?
+Can you translate the untranslated texts in languages/solvebeam-connector-for-gravity-forms-freescout-nl_NL.po?
 ```
 
 ### Linting & analysis
@@ -192,8 +192,8 @@ The `.distignore` file ensures development-only files (config files, build tooli
 ## Directory Structure
 
 ```
-solvebeam-connector-for-gravity-forms-and-freescout/
-├── solvebeam-connector-for-gravity-forms-and-freescout.php   # Main plugin file (bootstrap)
+solvebeam-connector-for-gravity-forms-freescout/
+├── solvebeam-connector-for-gravity-forms-freescout.php   # Main plugin file (bootstrap)
 ├── composer.json
 ├── package.json
 ├── .wp-env.json
